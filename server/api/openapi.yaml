@@ -1,0 +1,60 @@
+openapi: 3.0.0
+info:
+  title: Simple Payment API
+  version: 1.0.0
+servers:
+- url: http://localhost:3000
+security:
+- ApiKeyAuth: []
+paths:
+  /payments:
+    get:
+      operationId: paymentsGET
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: "#/components/schemas/_payments_get_200_response_inner"
+                type: array
+          description: A list of payments
+      summary: Get all payments
+      x-eov-operation-handler: controllers/DefaultController
+    post:
+      operationId: paymentsPOST
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/_payments_post_request"
+        required: true
+      responses:
+        "201":
+          description: Payment created
+      summary: Create a new payment
+      x-eov-operation-handler: controllers/DefaultController
+components:
+  schemas:
+    _payments_post_request:
+      properties:
+        amount:
+          type: number
+        currency:
+          type: string
+      type: object
+    _payments_get_200_response_inner:
+      example:
+        amount: 0.8008281904610115
+        id: id
+      properties:
+        id:
+          type: string
+        amount:
+          type: number
+      type: object
+  securitySchemes:
+    ApiKeyAuth:
+      in: header
+      name: X-API-Key
+      type: apiKey
